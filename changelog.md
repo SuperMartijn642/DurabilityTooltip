@@ -1,3 +1,5 @@
+## Update to Minecraft 26.4
+
 ### Durability Tooltip 1.2.0a
 - Fixed "Error reading pack metadata" warning
 
