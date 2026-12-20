@@ -2,6 +2,14 @@ plugins {
     id "com.supermartijn642.mod-dev.fabric" version "1.1.0"
 }
 
+// Some mod dependencies bring their own Fabric Loader, which then ends up on the classpath twice
+configurations.configureEach {
+    dependencies.withType(ModuleDependency).configureEach {
+        if(it.group != "net.fabricmc" || it.name != "fabric-loader")
+            it.exclude group: "net.fabricmc", module: "fabric-loader"
+    }
+}
+
 repositories {
     maven {
         name "REI"
@@ -19,5 +27,10 @@ dependencies {
     modImplementation "curse.maven:supermartijn642s-config-lib-438332:${config_library_file}"
 
     // Roughly Enough Items
-    modRuntimeOnly "me.shedaniel:RoughlyEnoughItems-fabric:${roughly_enough_items_version}"
+    modRuntimeOnly("me.shedaniel:RoughlyEnoughItems-fabric:${roughly_enough_items_version}") {
+        exclude group: "dev.architectury"
+    }
+    modRuntimeOnly("dev.architectury:architectury-fabric:6.6.92") {
+        transitive = false
+    }
 }
