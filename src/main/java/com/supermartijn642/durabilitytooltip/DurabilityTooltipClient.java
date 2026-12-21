@@ -4,6 +4,7 @@ import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.StringTextComponent;
 import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
@@ -22,6 +23,8 @@ import java.util.Set;
  */
 @Mod.EventBusSubscriber(value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public class DurabilityTooltipClient {
+
+    private static final ITextComponent EMPTY_LINE = new StringTextComponent("");
 
     private static String lastBlackListConfig = "";
     private static Set<String> blackListedMods = new HashSet<>();
@@ -69,6 +72,8 @@ public class DurabilityTooltipClient {
                         }
                     }
                 }
+                if(DurabilityTooltipConfig.addEmptyLine.get() && index > 1)
+                    lines.add(index++, EMPTY_LINE);
                 DurabilityTooltipConfig.tooltipStyle.get().appendTooltip(lines, index, durability, maxDurability);
             }
         }
