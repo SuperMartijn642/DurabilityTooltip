@@ -4,6 +4,7 @@ import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.text.TranslationTextComponent;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
@@ -54,11 +55,22 @@ public class DurabilityTooltipClient {
         if((!DurabilityTooltipConfig.onlyVanillaTools.get() || ForgeRegistries.ITEMS.getKey(stack.getItem()).getNamespace().equals("minecraft"))
             && !isBlackListed(stack.getItem())
             && (DurabilityTooltipConfig.showWhenFull.get() || stack.isDamaged())
-            && stack.isDamageableItem() && (!flag.isAdvanced() || !stack.isDamaged())){
+            && stack.isDamageableItem() && (!flag.isAdvanced() || !stack.isDamaged() || DurabilityTooltipConfig.replaceAdvancedTooltip.get())){
             int maxDurability = stack.getMaxDamage();
             int durability = maxDurability - stack.getDamageValue();
-            if(DurabilityTooltipConfig.showWhenBroken.get() || durability > 0)
-                DurabilityTooltipConfig.tooltipStyle.get().appendTooltip(lines, durability, maxDurability);
+            if(DurabilityTooltipConfig.showWhenBroken.get() || durability > 0){
+                int index = lines.size();
+                if(flag.isAdvanced() && stack.isDamaged()){
+                    for(int i = 0; i < lines.size(); i++){
+                        if(lines.get(i) instanceof TranslationTextComponent && ((TranslationTextComponent)lines.get(i)).getKey().equals("item.durability")){
+                            lines.remove(i);
+                            index = i;
+                            break;
+                        }
+                    }
+                }
+                DurabilityTooltipConfig.tooltipStyle.get().appendTooltip(lines, index, durability, maxDurability);
+            }
         }
     }
 }

@@ -14,7 +14,7 @@ public enum TooltipStyle {
 
     BAR, NUMBERS, TEXT;
 
-    public void appendTooltip(List<ITextComponent> tooltips, int durability, int maxDurability){
+    public void appendTooltip(List<ITextComponent> tooltips, int index, int durability, int maxDurability){
         boolean showTooltipHint = DurabilityTooltipConfig.showTooltipHint.get();
         TextFormatting baseColor = DurabilityTooltipConfig.baseTooltipColor.get();
         TooltipColorStyle colorStyle = DurabilityTooltipConfig.tooltipColorStyle.get();
@@ -23,13 +23,13 @@ public enum TooltipStyle {
         switch(this){
             case BAR:
                 if(showTooltipHint)
-                    tooltips.add(new TranslationTextComponent("durabilitytooltip.info.bar.durability_hint").withStyle(baseColor));
+                    tooltips.add(index++, new TranslationTextComponent("durabilitytooltip.info.bar.durability_hint").withStyle(baseColor));
                 int fullCharacters = Math.round(10f * durability / maxDurability);
                 StringTextComponent innerBar = new StringTextComponent("");
                 for(int character = 0; character < 10; character++)
                     innerBar.append(new TranslationTextComponent(character < fullCharacters ? "durabilitytooltip.info.bar.full_symbol" : "durabilitytooltip.info.bar.empty_symbol").withStyle(reactiveColor));
                 ITextComponent bar = new TranslationTextComponent("durabilitytooltip.info.bar.bar_line", innerBar).withStyle(baseColor);
-                tooltips.add(bar);
+                tooltips.add(index, bar);
                 break;
 
             case NUMBERS:
@@ -42,7 +42,7 @@ public enum TooltipStyle {
                     numbers = new TranslationTextComponent("durabilitytooltip.info.numbers.damaged", durabilityComponent, maxDurabilityComponent).withStyle(baseColor);
                 if(showTooltipHint)
                     numbers = new TranslationTextComponent("durabilitytooltip.info.numbers.durability_hint", numbers).withStyle(baseColor);
-                tooltips.add(numbers);
+                tooltips.add(index, numbers);
                 break;
 
             case TEXT:
@@ -54,7 +54,7 @@ public enum TooltipStyle {
                 ITextComponent tooltip = new TranslationTextComponent(translationKey).withStyle(reactiveColor);
                 if(showTooltipHint)
                     tooltip = new TranslationTextComponent("durabilitytooltip.info.text.durability_hint", tooltip).withStyle(baseColor);
-                tooltips.add(tooltip);
+                tooltips.add(index, tooltip);
                 break;
         }
     }
