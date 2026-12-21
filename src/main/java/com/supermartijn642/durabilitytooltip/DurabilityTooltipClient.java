@@ -66,6 +66,8 @@ public class DurabilityTooltipClient {
                         index = found;
                     }
                 }
+                if(DurabilityTooltipConfig.addEmptyLine.get() && index > 1)
+                    lines.add(index++, "");
                 DurabilityTooltipConfig.tooltipStyle.get().appendTooltip(lines, index, durability, maxDurability);
             }
         }
