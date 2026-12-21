@@ -1,6 +1,7 @@
 package com.supermartijn642.durabilitytooltip;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextComponent;
 import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -69,6 +70,8 @@ public class DurabilityTooltipClient {
                         }
                     }
                 }
+                if(DurabilityTooltipConfig.addEmptyLine.get() && index > 1)
+                    lines.add(index++, TextComponent.EMPTY);
                 DurabilityTooltipConfig.tooltipStyle.get().appendTooltip(lines, index, durability, maxDurability);
             }
         }
