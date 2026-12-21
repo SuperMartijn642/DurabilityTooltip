@@ -10,5 +10,6 @@
   "durabilitytooltip.info.text.full_durability": "İlk Günkü Gibi",
   "durabilitytooltip.info.text.damaged": "Az hasarlı",
   "durabilitytooltip.info.text.severely_damaged": "Ağır hasarlı",
-  "durabilitytooltip.info.text.nearly_broken": "Neredeyse kırılacak"
+  "durabilitytooltip.info.text.nearly_broken": "Neredeyse kırılacak",
+  "durabilitytooltip.info.text.broken": "Kırık"
 }
