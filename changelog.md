@@ -1,3 +1,9 @@
+### Durability Tooltip 1.3.0
+- Added config option to replace the vanilla durability line when advanced tooltips are enabled
+- Added config option to add an empty line above the durability tooltip
+- Updated Traditional Chinese translations (thanks to noeFly!)
+- Fixed durability numbers showing as `%d` placeholders when another mod loads the language files
+
 ### Durability Tooltip 1.2.0
 - Items with a durability of 0 will now show so properly, useful for mods that allow for broken tools
   - Added config option to disable showing tooltip when durability is 0
