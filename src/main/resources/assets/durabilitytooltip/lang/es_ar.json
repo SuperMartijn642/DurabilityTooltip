@@ -10,5 +10,6 @@
   "durabilitytooltip.info.text.full_durability": "Impecable",
   "durabilitytooltip.info.text.damaged": "Levemente dañado",
   "durabilitytooltip.info.text.severely_damaged": "Muy dañado",
-  "durabilitytooltip.info.text.nearly_broken": "A punto de romperse"
+  "durabilitytooltip.info.text.nearly_broken": "A punto de romperse",
+  "durabilitytooltip.info.text.broken": "Roto"
 }
