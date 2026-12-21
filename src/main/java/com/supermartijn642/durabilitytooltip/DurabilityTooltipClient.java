@@ -3,6 +3,7 @@ package com.supermartijn642.durabilitytooltip;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.item.Item;
@@ -66,6 +67,8 @@ public class DurabilityTooltipClient implements ClientModInitializer {
                         }
                     }
                 }
+                if(DurabilityTooltipConfig.addEmptyLine.get() && index > 1)
+                    lines.add(index++, CommonComponents.EMPTY);
                 DurabilityTooltipConfig.tooltipStyle.get().appendTooltip(lines, index, durability, maxDurability);
             }
         }
