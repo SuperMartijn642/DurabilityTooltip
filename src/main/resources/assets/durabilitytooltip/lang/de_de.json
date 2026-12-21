@@ -10,5 +10,6 @@
   "durabilitytooltip.info.text.full_durability": "Tadellos",
   "durabilitytooltip.info.text.damaged": "Leicht beschädigt",
   "durabilitytooltip.info.text.severely_damaged": "Schwer beschädigt",
-  "durabilitytooltip.info.text.nearly_broken": "Fast kaputt"
+  "durabilitytooltip.info.text.nearly_broken": "Fast kaputt",
+  "durabilitytooltip.info.text.broken": "Kaputt"
 }
