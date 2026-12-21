@@ -2,6 +2,7 @@ package com.supermartijn642.durabilitytooltip;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -9,6 +10,7 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -53,7 +55,7 @@ public class DurabilityTooltipClient implements ClientModInitializer {
         if((!DurabilityTooltipConfig.onlyVanillaTools.get() || BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace().equals("minecraft"))
             && !isBlackListed(stack.getItem())
             && (DurabilityTooltipConfig.showWhenFull.get() || stack.isDamaged())
-            && stack.isDamageableItem() && (!flag.isAdvanced() || !stack.isDamaged() || DurabilityTooltipConfig.replaceAdvancedTooltip.get())){
+            && stack.isDamageableItem() && stack.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT).shows(DataComponents.DAMAGE) && (!flag.isAdvanced() || !stack.isDamaged() || DurabilityTooltipConfig.replaceAdvancedTooltip.get())){
             int maxDurability = stack.getMaxDamage();
             int durability = maxDurability - stack.getDamageValue();
             if(DurabilityTooltipConfig.showWhenBroken.get() || durability > 0){
