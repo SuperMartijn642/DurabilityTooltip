@@ -1,3 +1,12 @@
+### Durability Tooltip 1.3.0
+- Added config option to replace the vanilla durability line when advanced tooltips are enabled
+- Added config option to add an empty line above the durability tooltip
+- Updated Traditional Chinese translations (thanks to noeFly!)
+- Fixed durability tooltip showing on items that hide their durability
+- Fixed Minecraft dependency range including Minecraft 26.2
+- Fixed NeoForge dependency range accepting any NeoForge version
+- Fixed durability numbers showing as `%d` placeholders when another mod loads the language files
+
 ## Update to Minecraft 26.3
 
 ### Durability Tooltip 1.2.0a
