@@ -14,7 +14,7 @@ public class DurabilityTooltip {
     public static Logger LOGGER = LoggerFactory.getLogger("durabilitytooltip");
 
     public DurabilityTooltip(){
-        if(ModList.get().isLoaded("supermartijn642configlib"))
+        if(ModList.get().isLoaded("papyrus"))
             DurabilityTooltipConfig.init();
     }
 }
