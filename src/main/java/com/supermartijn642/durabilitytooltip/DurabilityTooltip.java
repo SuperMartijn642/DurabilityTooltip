@@ -14,7 +14,7 @@ public class DurabilityTooltip implements ModInitializer {
 
     @Override
     public void onInitialize(){
-        if(FabricLoader.getInstance().isModLoaded("supermartijn642configlib"))
+        if(FabricLoader.getInstance().isModLoaded("papyrus"))
             DurabilityTooltipConfig.init();
     }
 }
