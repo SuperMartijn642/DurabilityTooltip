@@ -17,7 +17,7 @@ public class DurabilityTooltip {
 
     public DurabilityTooltip(FMLJavaModLoadingContext context){
         context.registerExtensionPoint(IExtensionPoint.DisplayTest.class, () -> new IExtensionPoint.DisplayTest(() -> IExtensionPoint.DisplayTest.IGNORESERVERONLY, (a, b) -> b));
-        if(ModList.isLoaded("supermartijn642configlib"))
+        if(ModList.isLoaded("papyrus"))
             DurabilityTooltipConfig.init();
     }
 }
